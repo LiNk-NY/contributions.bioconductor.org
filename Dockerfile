@@ -20,6 +20,11 @@ RUN if [ -n "${QUARTO_VERSION}" ]; then \
     fi && \
     quarto --version
 
+## Install packages as Linux binaries where they exist: CRAN from Posit's p3m,
+## Bioconductor from bioconductor.org's repository for this Bioc version,
+## Ubuntu release, architecture and R minor version
+RUN cat /opt/pkg/docker/Rprofile.site >> "$(R RHOME)/etc/Rprofile.site"
+
 ## Install book package. GITHUB_PAT arrives as a BuildKit secret, so that 
 ## GitHub-only dependencies do not hit the anonymous API rate limit, and is 
 ## never stored in the image
